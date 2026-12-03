@@ -1,0 +1,20 @@
+#!/bin/sh
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then
+    range="$local_sha --not --remotes"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+  files=$(git log --name-only --format= $range | sort -u | grep -iE '(^|/)\.env(\.[^/]*)?$|\.(p8|p12|pfx|pem|key|jks|keystore|mobileprovision)$|(^|/)secrets/|service[-_]?account.*\.json$|play-publisher.*\.json$' | grep -vE '\.env\.example$|\.example$' || true)
+  if [ -n "$files" ]; then
+    echo "push blocked: sensitive files in $local_ref:" >&2
+    echo "$files" >&2
+    exit 1
+  fi
+  if ! gitleaks git --no-banner --redact --config "$(dirname "$(readlink -f "$0")")/gitleaks.toml" --log-opts="$range" >&2; then
+    echo "push blocked: gitleaks found a secret in $local_ref" >&2
+    exit 1
+  fi
+done

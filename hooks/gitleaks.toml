@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[allowlist]
+regexes = [
+  '''^MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=?$''',
+  '''^Zs8rHNw0qX3cE1vYp7LkT2mB9dF4gJ6hA5uW0oQiRtUe$''',
+  '''^"?hl_…:hls_…"?$''',
+  '''^0123456789abcdef0123456789abcdef$''',
+  '''^abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789$''',
+  '''^abcdefghijkmnpqrstuvwxyz23456789$''',
+]
