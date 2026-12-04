@@ -27,3 +27,15 @@ for r in . server web apple android push cloud; do ln -sf "$PWD/hooks/pre-push" 
 ```
 
 Never push with `--no-verify`. If the hook blocks a push, remove the secret and rotate it.
+
+## Keeping it current
+
+Every submodule tracks `main`. After a pull request merges in any submodule, move the pointer here in the same session:
+
+```sh
+git pull
+git submodule update --remote --merge
+git add -A && git commit -m "chore: bump <submodule> to <short sha>" && git push
+```
+
+Run `git config submodule.recurse true` once per clone so `git pull` also updates the submodules. A fresh clone uses `git clone --recurse-submodules`.
