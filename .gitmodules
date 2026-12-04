@@ -1,18 +1,24 @@
 [submodule "server"]
 	path = server
 	url = https://github.com/ScalaStudios/Halo.git
+	branch = main
 [submodule "apple"]
 	path = apple
 	url = https://github.com/ScalaStudios/HaloApple.git
+	branch = main
 [submodule "android"]
 	path = android
 	url = https://github.com/ScalaStudios/HaloAndroid.git
+	branch = main
 [submodule "web"]
 	path = web
 	url = https://github.com/ScalaStudios/HaloWeb.git
+	branch = main
 [submodule "push"]
 	path = push
 	url = https://github.com/ScalaStudios/HaloPush.git
+	branch = main
 [submodule "cloud"]
 	path = cloud
 	url = https://github.com/ScalaStudios/HaloCloud.git
+	branch = main
